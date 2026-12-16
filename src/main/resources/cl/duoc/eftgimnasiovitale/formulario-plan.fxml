@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.eftgimnasiovitale.controller.FormularioPlanController"
+      stylesheets="@estilos.css"
+      spacing="12" prefWidth="480" styleClass="panel-card">
+
+    <padding>
+        <Insets top="18" right="22" bottom="18" left="22"/>
+    </padding>
+
+    <Label fx:id="lblTituloModal" text="Nuevo Plan de Entrenamiento" styleClass="titulo-principal"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Tipo de Plan:" prefWidth="110"/>
+        <ComboBox fx:id="cmbTipoPlan" prefWidth="280" promptText="Seleccionar tipo..."/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Socio:" prefWidth="110"/>
+        <ComboBox fx:id="cmbSocioPlan" prefWidth="280" promptText="Seleccione un socio..."/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Código Plan:" prefWidth="110"/>
+        <TextField fx:id="txtCodigoPlan" promptText="PLN-0001" prefWidth="280"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Duración (meses):" prefWidth="110"/>
+        <TextField fx:id="txtDuracionMeses" promptText="1 a 24" prefWidth="280"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Estado:" prefWidth="110"/>
+        <ComboBox fx:id="cmbEstadoPlan" prefWidth="280"/>
+    </HBox>
+
+    <!-- Campos PLAN SALA  -->
+    <VBox fx:id="boxSala" spacing="8" style="-fx-border-color: #d5dce4; -fx-border-radius: 5; -fx-padding: 8;">
+        <Label text="Configuración Plan Sala" styleClass="titulo-seccion"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Turno Acceso:"/>
+            <ComboBox fx:id="cmbTurnoSala" prefWidth="150" promptText="Turno..."/>
+        </HBox>
+        <CheckBox fx:id="chkZonaFuncional" text="Incluye Zona Funcional (+$5.000/mes)"/>
+    </VBox>
+
+    <!-- Campos PLAN CLASES -->
+    <VBox fx:id="boxClases" spacing="8" style="-fx-border-color: #d5dce4; -fx-border-radius: 5; -fx-padding: 8;">
+        <Label text="Configuración Plan Clases" styleClass="titulo-seccion"/>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Disciplina:"/>
+            <ComboBox fx:id="cmbDisciplinaClases" prefWidth="150" promptText="Disciplina..."/>
+        </HBox>
+        <CheckBox fx:id="chkPaseLibre" text="Pase Libre Multiclase (+$10.000/mes)"/>
+    </VBox>
+
+    <Label fx:id="lblMensajeModal" style="-fx-text-fill: #c62828;" wrapText="true"/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Guardar" onAction="#guardar" prefWidth="110" styleClass="btn-guardar"/>
+        <Button text="Cancelar" onAction="#cancelar" prefWidth="100" styleClass="btn-neutro"/>
+    </HBox>
+</VBox>

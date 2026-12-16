@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.eftgimnasiovitale.controller.VitaleController"
+      stylesheets="@estilos.css"
+      spacing="12" alignment="TOP_CENTER">
+
+    <padding>
+        <Insets top="15" right="25" bottom="15" left="25"/>
+    </padding>
+
+    <Label text="Vitale Centro de Entrenamiento" styleClass="titulo-principal"/>
+
+    <!-- GESTIÓN DE SOCIOS -->
+    <VBox spacing="8" styleClass="panel-card">
+        <Label text="1. Gestión de Socios" styleClass="titulo-seccion"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="txtRutSocio" promptText="RUT (12345678-9)" prefWidth="150"/>
+            <TextField fx:id="txtNombreSocio" promptText="Nombre Completo" prefWidth="290"/>
+            <TextField fx:id="txtTelefonoSocio" promptText="Teléfono (9 dígitos)" prefWidth="150"/>
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Guardar Socio" onAction="#guardarSocio" prefWidth="120" styleClass="btn-guardar"/>
+            <Button text="Actualizar" onAction="#actualizarSocio" prefWidth="110" styleClass="btn-actualizar"/>
+            <Button text="Eliminar" onAction="#eliminarSocio" prefWidth="100" styleClass="btn-eliminar"/>
+            <Button text="Limpiar" onAction="#limpiarFormularioSocio" prefWidth="90" styleClass="btn-neutro"/>
+        </HBox>
+
+        <Label fx:id="lblMensajeSocio"/>
+
+        <TableView fx:id="tablaSocios" prefHeight="120">
+            <columns>
+                <TableColumn fx:id="colSocioRut" text="RUT" prefWidth="140"/>
+                <TableColumn fx:id="colSocioNombre" text="Nombre Completo" prefWidth="370"/>
+                <TableColumn fx:id="colSocioTelefono" text="Teléfono" prefWidth="160"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- LISTADO Y GESTIÓN DE PLANES -->
+    <VBox spacing="8" styleClass="panel-card">
+        <Label text="2. Planes de Entrenamiento Contratados" styleClass="titulo-seccion"/>
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="Buscar:"/>
+            <TextField fx:id="txtBuscarPlan" promptText="Filtrar por código, RUT o nombre del socio..." prefWidth="320"/>
+            <Button text="Nuevo Plan" onAction="#abrirModalNuevoPlan" prefWidth="115" styleClass="btn-guardar"/>
+            <Button text="Editar Plan" onAction="#abrirModalEditarPlan" prefWidth="115" styleClass="btn-actualizar"/>
+            <Button text="Eliminar Plan" onAction="#eliminarPlan" prefWidth="115" styleClass="btn-eliminar"/>
+        </HBox>
+
+        <Label fx:id="lblMensajePlan"/>
+
+        <TableView fx:id="tablaPlanes" prefHeight="220">
+            <columns>
+                <TableColumn fx:id="colPlanCodigo" text="Código" prefWidth="85"/>
+                <TableColumn fx:id="colPlanTipo" text="Tipo" prefWidth="70"/>
+                <TableColumn fx:id="colPlanSocio" text="Socio" prefWidth="180"/>
+                <TableColumn fx:id="colPlanDetalle" text="Detalles" prefWidth="215"/>
+                <TableColumn fx:id="colPlanMeses" text="Meses" prefWidth="60"/>
+                <TableColumn fx:id="colPlanEstado" text="Estado" prefWidth="110"/>
+                <TableColumn fx:id="colPlanTotal" text="Costo Total" prefWidth="105"/>
+            </columns>
+        </TableView>
+    </VBox>
+</VBox>
